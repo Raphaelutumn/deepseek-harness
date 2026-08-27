@@ -437,6 +437,20 @@
         thresholds: [3, 5, 8]
         argumentsPreviewChars: 500
 
+    # Tiny behavioral mood indicator: observes session behavior and exposes a
+    # four-state Mood snapshot. Pure observer — no loop or tool veto.
+    - id: mood
+      name: '@deepseek-ai/dsh-mood'
+      config:
+        confusedRepeatThreshold: 3
+        frustratedFailureThreshold: 3
+        overwhelmedSignalCount: 3
+        changeCooldownMs: 60000
+        stableSuccessesToRecover: 2
+        journeyMaxLength: 8
+        repetitionWindow: 12
+        highActivityThreshold: 4
+
     # Every mode enables the stable model-facing web_search tool. The Web app's
     # per-agent presets additionally enable web_fetch; other products opt in by
     # overriding tool-web. DeepSeek search resolves the same DEEPSEEK_API_KEY
